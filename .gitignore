@@ -1,0 +1,10 @@
+# Papers and their extracted text are copyrighted: never commit them.
+pdfs/
+corpus/
+
+# Secrets and local artifacts
+.env
+__pycache__/
+*.pyc
+.venv/
+results/*.json.local

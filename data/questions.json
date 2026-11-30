@@ -1,0 +1,72 @@
+[
+  {
+    "question": "What computational complexity does the windowed self-attention in the hierarchical vision backbone achieve as image size grows?",
+    "doc_id": "2103.14030",
+    "evidence": "linear computational complexity"
+  },
+  {
+    "question": "How many masks are in the dataset collected by the promptable segmentation model's data engine?",
+    "doc_id": "2304.02643",
+    "evidence": "over 1 billion masks"
+  },
+  {
+    "question": "Which curated dataset is used to pretrain the self-supervised visual feature model?",
+    "doc_id": "2304.07193",
+    "evidence": "curated LVD-142M dataset"
+  },
+  {
+    "question": "How does the transformer detector assign predicted boxes to ground-truth objects during training?",
+    "doc_id": "2005.12872",
+    "evidence": "bipartite matching loss"
+  },
+  {
+    "question": "How does the multi-object tracker use detections whose confidence scores are low?",
+    "doc_id": "2110.06864",
+    "evidence": "For the low score detection boxes"
+  },
+  {
+    "question": "Which operation produces a high-quality segmentation mask for each detected object?",
+    "doc_id": "1703.06870",
+    "evidence": "simultaneously RoIAlign generating a high-quality segmentation mask"
+  },
+  {
+    "question": "How does the feature pyramid combine coarse high-level features with finer ones?",
+    "doc_id": "1612.03144",
+    "evidence": "the top-down pathway, merged by addition"
+  },
+  {
+    "question": "Which network proposes candidate object regions in the two-stage detector that shares convolutional features?",
+    "doc_id": "1506.01497",
+    "evidence": "Region Proposal Network"
+  },
+  {
+    "question": "What frame rate does the base single-stage detector reach on real-time detection?",
+    "doc_id": "1506.02640",
+    "evidence": "processes images in real-time at 45 frames"
+  },
+  {
+    "question": "Which problem do residual connections address in very deep plain networks?",
+    "doc_id": "1512.03385",
+    "evidence": "degradation problem has been exposed"
+  },
+  {
+    "question": "How does the pure transformer model treat an image before feeding it to the encoder?",
+    "doc_id": "2010.11929",
+    "evidence": "pure transformer applied directly to sequences of image patches"
+  },
+  {
+    "question": "How does the neural scene representation produce pixel colors from camera rays?",
+    "doc_id": "2003.08934",
+    "evidence": "classic volume rendering techniques"
+  },
+  {
+    "question": "What does the Gaussian-based scene representation make possible for rendering radiance fields?",
+    "doc_id": "2308.04079",
+    "evidence": "real-time rendering of radiance fields"
+  },
+  {
+    "question": "Which technique adds or removes Gaussians during optimization of the splatting scene?",
+    "doc_id": "2308.04079",
+    "evidence": "adaptive density control"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {"id": "1512.03385", "stem": "be0ed6ba-1512.03385v1", "title": "Deep Residual Learning for Image Recognition (ResNet)"},
+  {"id": "2010.11929", "stem": "1352be4e-2010.11929v2", "title": "An Image is Worth 16x16 Words (ViT)"},
+  {"id": "1506.01497", "stem": "6c0bc989-1506.01497v3", "title": "Faster R-CNN"},
+  {"id": "1506.02640", "stem": "6035e238-1506.02640v5", "title": "You Only Look Once (YOLO)"},
+  {"id": "1612.03144", "stem": "07715b96-1612.03144v2", "title": "Feature Pyramid Networks (FPN)"},
+  {"id": "1703.06870", "stem": "d8a94674-1703.06870v3", "title": "Mask R-CNN"},
+  {"id": "2005.12872", "stem": "737428ab-2005.12872v3", "title": "DETR: End-to-End Object Detection with Transformers"},
+  {"id": "2110.06864", "stem": "9e31c716-2110.06864v3", "title": "ByteTrack"},
+  {"id": "2103.00020", "stem": "7dd77d20-2103.00020v1", "title": "CLIP: Learning Transferable Visual Models From Natural Language Supervision"},
+  {"id": "2103.14030", "stem": "b3bfb4f2-2103.14030v2", "title": "Swin Transformer"},
+  {"id": "2003.08934", "stem": "99be99b9-2003.08934v2", "title": "NeRF: Representing Scenes as Neural Radiance Fields"},
+  {"id": "2304.02643", "stem": "637c0754-2304.02643v1", "title": "Segment Anything"},
+  {"id": "2304.07193", "stem": "b3d05ed3-2304.07193v2", "title": "DINOv2: Learning Robust Visual Features without Supervision"},
+  {"id": "2308.04079", "stem": "2308_04079v1", "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering"}
+]
