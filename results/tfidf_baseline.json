@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "questions": 14,
+    "chunks": 2113,
+    "doc_recall": {
+      "@1": 0.786,
+      "@3": 0.929,
+      "@5": 0.929
+    },
+    "chunk_recall": {
+      "@1": 0.286,
+      "@3": 0.357,
+      "@5": 0.429
+    },
+    "doc_mrr": 0.869,
+    "chunk_mrr": 0.359
+  },
+  "per_question": [
+    {
+      "question": "What computational complexity does the windowed self-attention in the hierarchical vision backbone achieve as image size grows?",
+      "doc_id": "2103.14030",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "How many masks are in the dataset collected by the promptable segmentation model's data engine?",
+      "doc_id": "2304.02643",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "Which curated dataset is used to pretrain the self-supervised visual feature model?",
+      "doc_id": "2304.07193",
+      "doc_rank": 1,
+      "chunk_rank": 12
+    },
+    {
+      "question": "How does the transformer detector assign predicted boxes to ground-truth objects during training?",
+      "doc_id": "2005.12872",
+      "doc_rank": 1,
+      "chunk_rank": 35
+    },
+    {
+      "question": "How does the multi-object tracker use detections whose confidence scores are low?",
+      "doc_id": "2110.06864",
+      "doc_rank": 2,
+      "chunk_rank": 15
+    },
+    {
+      "question": "Which operation produces a high-quality segmentation mask for each detected object?",
+      "doc_id": "1703.06870",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "How does the feature pyramid combine coarse high-level features with finer ones?",
+      "doc_id": "1612.03144",
+      "doc_rank": 1,
+      "chunk_rank": null
+    },
+    {
+      "question": "Which network proposes candidate object regions in the two-stage detector that shares convolutional features?",
+      "doc_id": "1506.01497",
+      "doc_rank": 2,
+      "chunk_rank": 5
+    },
+    {
+      "question": "What frame rate does the base single-stage detector reach on real-time detection?",
+      "doc_id": "1506.02640",
+      "doc_rank": 1,
+      "chunk_rank": 13
+    },
+    {
+      "question": "Which problem do residual connections address in very deep plain networks?",
+      "doc_id": "1512.03385",
+      "doc_rank": 1,
+      "chunk_rank": 38
+    },
+    {
+      "question": "How does the pure transformer model treat an image before feeding it to the encoder?",
+      "doc_id": "2010.11929",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "How does the neural scene representation produce pixel colors from camera rays?",
+      "doc_id": "2003.08934",
+      "doc_rank": 1,
+      "chunk_rank": 7
+    },
+    {
+      "question": "What does the Gaussian-based scene representation make possible for rendering radiance fields?",
+      "doc_id": "2308.04079",
+      "doc_rank": 6,
+      "chunk_rank": 15
+    },
+    {
+      "question": "Which technique adds or removes Gaussians during optimization of the splatting scene?",
+      "doc_id": "2308.04079",
+      "doc_rank": 1,
+      "chunk_rank": 3
+    }
+  ]
+}
