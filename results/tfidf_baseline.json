@@ -1,19 +1,19 @@
 {
   "summary": {
-    "questions": 14,
+    "questions": 52,
     "chunks": 2113,
     "doc_recall": {
-      "@1": 0.786,
-      "@3": 0.929,
-      "@5": 0.929
+      "@1": 0.827,
+      "@3": 0.923,
+      "@5": 0.942
     },
     "chunk_recall": {
-      "@1": 0.286,
-      "@3": 0.357,
-      "@5": 0.429
+      "@1": 0.269,
+      "@3": 0.442,
+      "@5": 0.558
     },
-    "doc_mrr": 0.869,
-    "chunk_mrr": 0.359
+    "doc_mrr": 0.887,
+    "chunk_mrr": 0.399
   },
   "per_question": [
     {
@@ -99,6 +99,234 @@
       "doc_id": "2308.04079",
       "doc_rank": 1,
       "chunk_rank": 3
+    },
+    {
+      "question": "What top-5 error rate does the residual network ensemble reach on the ILSVRC test set?",
+      "doc_id": "1512.03385",
+      "doc_rank": 1,
+      "chunk_rank": 3
+    },
+    {
+      "question": "How deep is the deepest residual network evaluated in the paper?",
+      "doc_id": "1512.03385",
+      "doc_rank": 1,
+      "chunk_rank": 9
+    },
+    {
+      "question": "What do the identity shortcut connections preserve through the network?",
+      "doc_id": "1512.03385",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "Which dataset is used to pretrain the largest vision transformer models?",
+      "doc_id": "2010.11929",
+      "doc_rank": 4,
+      "chunk_rank": 4
+    },
+    {
+      "question": "What built-in assumption about images do convolutional networks have that the transformer lacks?",
+      "doc_id": "2010.11929",
+      "doc_rank": 1,
+      "chunk_rank": null
+    },
+    {
+      "question": "How fast does the two-stage detector run when all of its steps are included?",
+      "doc_id": "1506.01497",
+      "doc_rank": 1,
+      "chunk_rank": null
+    },
+    {
+      "question": "What are the reference boxes of different scales and aspect ratios used by the proposal network called?",
+      "doc_id": "1506.01497",
+      "doc_rank": 1,
+      "chunk_rank": 11
+    },
+    {
+      "question": "How are the proposal network and the detector trained so they share features?",
+      "doc_id": "1506.01497",
+      "doc_rank": 1,
+      "chunk_rank": 18
+    },
+    {
+      "question": "Into how many cells is the input image divided by the single-stage detector?",
+      "doc_id": "1506.02640",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "What does each cell of the single-stage detector predict along with bounding boxes?",
+      "doc_id": "1506.02640",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "What faster variant of the single-stage detector does the paper also propose?",
+      "doc_id": "1506.02640",
+      "doc_rank": 32,
+      "chunk_rank": null
+    },
+    {
+      "question": "What connects the bottom-up and top-down pathways in the pyramid network?",
+      "doc_id": "1612.03144",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "Which part of Mask R-CNN separates mask prediction from class prediction?",
+      "doc_id": "1703.06870",
+      "doc_rank": 1,
+      "chunk_rank": 2
+    },
+    {
+      "question": "What type of loss does the mask branch apply to each pixel?",
+      "doc_id": "1703.06870",
+      "doc_rank": 1,
+      "chunk_rank": 2
+    },
+    {
+      "question": "Besides masks, which other task does the instance segmentation framework extend to?",
+      "doc_id": "1703.06870",
+      "doc_rank": 2,
+      "chunk_rank": 2
+    },
+    {
+      "question": "Which algorithm matches predictions to ground-truth objects in the end-to-end transformer detector?",
+      "doc_id": "2005.12872",
+      "doc_rank": 1,
+      "chunk_rank": 9
+    },
+    {
+      "question": "What learned embeddings does the transformer decoder turn into box predictions?",
+      "doc_id": "2005.12872",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "Does the transformer detector need a post-processing step that removes duplicate boxes?",
+      "doc_id": "2005.12872",
+      "doc_rank": 2,
+      "chunk_rank": null
+    },
+    {
+      "question": "What do the short fragments of consecutive detections called in the tracker mean?",
+      "doc_id": "2110.06864",
+      "doc_rank": 1,
+      "chunk_rank": 2
+    },
+    {
+      "question": "Which motion model does the tracker use to predict where a track will be in the next frame?",
+      "doc_id": "2110.06864",
+      "doc_rank": 1,
+      "chunk_rank": 5
+    },
+    {
+      "question": "Which pedestrian tracking benchmark is used to evaluate the association method?",
+      "doc_id": "2110.06864",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "What kind of supervision does the image-text model learn from?",
+      "doc_id": "2103.00020",
+      "doc_rank": 1,
+      "chunk_rank": 11
+    },
+    {
+      "question": "How many image-text pairs were used to train the image-text model?",
+      "doc_id": "2103.00020",
+      "doc_rank": 1,
+      "chunk_rank": 2
+    },
+    {
+      "question": "What training objective does the image-text model optimize?",
+      "doc_id": "2103.00020",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "What operation merges neighboring patches between stages of the hierarchical transformer?",
+      "doc_id": "2103.14030",
+      "doc_rank": 1,
+      "chunk_rank": 3
+    },
+    {
+      "question": "What trick does the shifted-window method use to compute attention efficiently?",
+      "doc_id": "2103.14030",
+      "doc_rank": 1,
+      "chunk_rank": 4
+    },
+    {
+      "question": "On which ImageNet dataset split is the hierarchical transformer's main classification accuracy reported?",
+      "doc_id": "2103.14030",
+      "doc_rank": 1,
+      "chunk_rank": 9
+    },
+    {
+      "question": "What sampling strategy does the neural radiance field use to concentrate samples along rays?",
+      "doc_id": "2003.08934",
+      "doc_rank": 1,
+      "chunk_rank": 3
+    },
+    {
+      "question": "What input format does the neural radiance field network take?",
+      "doc_id": "2003.08934",
+      "doc_rank": 1,
+      "chunk_rank": 7
+    },
+    {
+      "question": "What property of the radiance does the neural scene representation depend on besides position?",
+      "doc_id": "2003.08934",
+      "doc_rank": 1,
+      "chunk_rank": 4
+    },
+    {
+      "question": "What component of the segmentation model is lightweight enough to run in a browser?",
+      "doc_id": "2304.02643",
+      "doc_rank": 1,
+      "chunk_rank": 4
+    },
+    {
+      "question": "What capability lets the segmentation model handle tasks it was not trained on?",
+      "doc_id": "2304.02643",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "How are the self-supervised visual features evaluated without fine-tuning the backbone?",
+      "doc_id": "2304.07193",
+      "doc_rank": 1,
+      "chunk_rank": 26
+    },
+    {
+      "question": "Which technique is used to transfer knowledge from large self-supervised models to smaller ones?",
+      "doc_id": "2304.07193",
+      "doc_rank": 1,
+      "chunk_rank": null
+    },
+    {
+      "question": "What kind of retrieval is used to test the quality of the learned features?",
+      "doc_id": "2304.07193",
+      "doc_rank": 6,
+      "chunk_rank": 6
+    },
+    {
+      "question": "Which representation lets the Gaussian splats model view-dependent color?",
+      "doc_id": "2308.04079",
+      "doc_rank": 2,
+      "chunk_rank": 9
+    },
+    {
+      "question": "At what resolution does the Gaussian splatting method render in real time?",
+      "doc_id": "2308.04079",
+      "doc_rank": 1,
+      "chunk_rank": 1
+    },
+    {
+      "question": "What rasterization strategy does the Gaussian splatting renderer use to process the screen?",
+      "doc_id": "2308.04079",
+      "doc_rank": 1,
+      "chunk_rank": 1
     }
   ]
 }

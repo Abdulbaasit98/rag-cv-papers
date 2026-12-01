@@ -8,14 +8,14 @@ that paper. A chunk counts as relevant when it contains the evidence.
 This repo covers the retrieval step only. Answer generation with an LLM and LLM-as-judge
 faithfulness checks come next.
 
-## Results (TF-IDF baseline, 14 questions, 2,113 chunks)
+## Results (TF-IDF baseline, 52 questions, 2,113 chunks)
 
 | Metric | @1 | @3 | @5 |
 |---|---|---|---|
-| Paper recall (a chunk from the gold paper in top k) | 0.79 | 0.93 | 0.93 |
-| Chunk recall (a chunk containing the evidence in top k) | 0.29 | 0.36 | 0.43 |
+| Paper recall (a chunk from the gold paper in top k) | 0.83 | 0.92 | 0.94 |
+| Chunk recall (a chunk containing the evidence in top k) | 0.27 | 0.44 | 0.56 |
 
-Mean reciprocal rank: 0.87 at paper level, 0.36 at chunk level.
+Mean reciprocal rank: 0.89 at paper level, 0.40 at chunk level.
 
 Finding the right paper is easy. Finding the right passage inside it is the hard part.
 That gap is the target for the next step: dense embeddings and a reranker.
@@ -24,8 +24,8 @@ Full per-question ranks: `results/tfidf_baseline.json`.
 
 ## Limits
 
-- 14 questions is a small set. The numbers are a baseline to compare against, not a
-  stable benchmark. The set should grow to 50 or more before drawing conclusions.
+- 52 questions is still a small set. The numbers are a baseline to compare against, not a
+  stable benchmark. Confidence intervals are wide at this size.
 - The questions were written by hand and the evidence phrases were checked against the
   paper text. Questions may overlap in wording with their evidence, which makes them
   easier than real user questions.
