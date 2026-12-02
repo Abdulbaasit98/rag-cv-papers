@@ -46,7 +46,8 @@ def answer(question: str, k: int = 5) -> str:
         max_tokens=600,
         messages=[{"role": "user", "content": build_prompt(question, hits)}],
     )
-    return msg.content[0].text
+    # Some models return thinking blocks before the answer; keep only the text blocks.
+    return "".join(block.text for block in msg.content if block.type == "text")
 
 
 if __name__ == "__main__":
