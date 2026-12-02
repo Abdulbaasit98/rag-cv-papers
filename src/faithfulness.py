@@ -21,11 +21,15 @@ from generate import MODEL, client, format_passages, generate, text_of  # noqa: 
 
 JUDGE = """You are checking whether an answer is faithful to the numbered passages it cites.
 
-Split the answer into atomic factual claims. For each claim, list the passage numbers it cites
-and say whether those passages actually support it.
+Split the answer into atomic statements. Label each one with "kind":
+- "fact": a statement about the subject matter, such as a number, method, or definition.
+- "absence": a statement that the passages do not contain some information, such as "the passages do not say X".
+
+For each "fact", list the passage numbers it cites and say whether those passages actually
+support it. For "absence" statements, set "cites" to [] and "supported" to true.
 
 Return only JSON of this form, with no other text:
-{{"claims": [{{"claim": "...", "cites": [1], "supported": true}}]}}
+{{"claims": [{{"claim": "...", "kind": "fact", "cites": [1], "supported": true}}]}}
 
 Passages:
 {passages}
@@ -64,11 +68,15 @@ def is_faithful(claim: dict, k: int) -> bool:
 
 
 def score(claims: list[dict], k: int) -> dict:
+    # "absence" statements say the passages lack an answer; they are not factual claims,
+    # so they are counted separately and never flagged.
+    facts = [c for c in claims if c.get("kind", "fact") == "fact"]
     return {
-        "claims": len(claims),
-        "faithful": sum(is_faithful(c, k) for c in claims),
-        "cited": sum(bool(c["cites"]) for c in claims),
-        "flagged": [c["claim"] for c in claims if not is_faithful(c, k)],
+        "claims": len(facts),
+        "absence": len(claims) - len(facts),
+        "faithful": sum(is_faithful(c, k) for c in facts),
+        "cited": sum(bool(c["cites"]) for c in facts),
+        "flagged": [c["claim"] for c in facts if not is_faithful(c, k)],
     }
 
 
@@ -87,7 +95,8 @@ def main() -> None:
     total = sum(r["claims"] for r in rows)
     summary = {
         "questions": n,
-        "claims": total,
+        "fact_claims": total,
+        "absence_statements": sum(r["absence"] for r in rows),
         "faithful_share": round(sum(r["faithful"] for r in rows) / total, 3) if total else None,
         "cited_share": round(sum(r["cited"] for r in rows) / total, 3) if total else None,
     }
