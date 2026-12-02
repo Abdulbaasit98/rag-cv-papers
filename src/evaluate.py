@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from retrieval import TfidfIndex, chunk_text, normalize  # noqa: E402
+from bm25 import BM25Index  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KS = (1, 3, 5)
@@ -57,7 +58,8 @@ def main() -> None:
             print("  -", e)
         raise SystemExit(1)
 
-    index = TfidfIndex(chunks)
+    retriever = sys.argv[1] if len(sys.argv) > 1 else "tfidf"
+    index = BM25Index(chunks) if retriever == "bm25" else TfidfIndex(chunks)
     doc_hits = {k: 0 for k in KS}
     chunk_hits = {k: 0 for k in KS}
     doc_mrr = chunk_mrr = 0.0
@@ -109,7 +111,7 @@ def main() -> None:
             f"[{row['doc_id']}] {row['question']}"
         )
 
-    out = ROOT / "results" / "tfidf_baseline.json"
+    out = ROOT / "results" / ("tfidf_baseline.json" if retriever == "tfidf" else f"{retriever}_baseline.json")
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "per_question": per_question}, indent=2), encoding="utf-8")
     print(f"\nwrote {out.relative_to(ROOT)}")
