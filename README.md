@@ -22,6 +22,19 @@ That gap is the target for the next step: dense embeddings and a reranker.
 
 Full per-question ranks: `results/tfidf_baseline.json`.
 
+## BM25 vs TF-IDF (same chunks, same 52 questions)
+
+BM25 is implemented from the formula in `src/bm25.py` with default parameters (k1=1.5, b=0.75). Run with `python src/evaluate.py bm25`.
+
+| Retriever | Doc R@1 | Doc R@5 | Chunk R@1 | Chunk R@3 | Chunk R@5 | Chunk MRR |
+|---|---|---|---|---|---|---|
+| TF-IDF (bigrams) | 0.83 | 0.94 | 0.27 | 0.44 | 0.56 | 0.40 |
+| BM25 (unigrams) | 0.77 | 0.96 | 0.29 | 0.52 | 0.60 | 0.44 |
+
+Per question, BM25 ranks the evidence chunk higher in 18 questions and lower in 12.
+Caveats: the gap is 2–4 questions out of 52, which is within noise. Doc R@1 is worse with BM25.
+No parameter tuning was done. Any tuning would have to use held-out questions.
+
 ## Limits
 
 - 52 questions is still a small set. The numbers are a baseline to compare against, not a
