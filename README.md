@@ -35,6 +35,22 @@ Per question, BM25 ranks the evidence chunk higher in 18 questions and lower in 
 Caveats: the gap is 2–4 questions out of 52, which is within noise. Doc R@1 is worse with BM25.
 No parameter tuning was done. Any tuning would have to use held-out questions.
 
+## LangGraph agent vs one-shot retrieval (same 52 questions)
+
+`src/agent.py` retrieves passages, asks the LLM whether they are enough to answer, and if not
+rewrites the query and retrieves again (at most 2 passes). `src/eval_agent.py` runs both
+variants and writes `results/agent_eval.json`.
+
+| Retrieval | Chunk R@5 |
+|---|---|
+| One-shot TF-IDF | 0.56 (29/52) |
+| LangGraph agent (TF-IDF + grade + rewrite) | 0.67 (35/52) |
+
+The agent found the evidence in 6 questions where one-shot retrieval did not, and missed none
+that one-shot found. 13 questions used a query rewrite; the mean was 1.25 retrieval passes.
+This is a point estimate on 52 questions, not a confidence interval. Answers are not yet
+checked with the faithfulness check.
+
 ## Limits
 
 - 52 questions is still a small set. The numbers are a baseline to compare against, not a
@@ -42,7 +58,7 @@ No parameter tuning was done. Any tuning would have to use held-out questions.
 - The questions were written by hand and the evidence phrases were checked against the
   paper text. Questions may overlap in wording with their evidence, which makes them
   easier than real user questions.
-- Only lexical retrieval (TF-IDF) is measured so far.
+- Retrieval is lexical (TF-IDF) in both variants. Dense embeddings are not measured yet.
 
 ## Reproduce
 

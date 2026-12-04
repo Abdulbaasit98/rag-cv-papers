@@ -1,0 +1,624 @@
+{
+  "summary": {
+    "questions": 52,
+    "baseline_chunk_recall_at_5": 0.5576923076923077,
+    "agent_chunk_recall_at_5": 0.6730769230769231,
+    "agent_mean_attempts": 1.25,
+    "agent_rewrites_used": 13,
+    "agent_worse_than_baseline": 0,
+    "agent_better_than_baseline": 6
+  },
+  "rows": [
+    {
+      "question": "What computational complexity does the windowed self-attention in the hierarchical vision backbone achieve as image size grows?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What computational complexity does the windowed self-attention in the hierarchical vision backbone achieve as image size grows?",
+        "grade: enough"
+      ],
+      "answer": "The windowed self-attention in Swin Transformer has **linear computational complexity with respect to image size**. This is because self-attention is computed only within each local window, not globally [1][2]. Swin constructs hierarchical feature maps and has linear computational complexity to image size [4].\n\nBy contrast, previous vision Transformers produce feature maps of a single low resolution and have quadratic complexity to image size, due to global self-attention [2][4]."
+    },
+    {
+      "question": "How many masks are in the dataset collected by the promptable segmentation model's data engine?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How many masks are in the dataset collected by the promptable segmentation model's data engine?",
+        "grade: enough"
+      ],
+      "answer": "The dataset, SA-1B, contains **over 1 billion masks** [1]. The passages also describe it as \"1+ billion masks\" across \"11 million images\" [2]."
+    },
+    {
+      "question": "Which curated dataset is used to pretrain the self-supervised visual feature model?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 2,
+      "trace": [
+        "retrieve: Which curated dataset is used to pretrain the self-supervised visual feature model?",
+        "grade: insufficient",
+        "rewrite: self-supervised visual representation learning pretraining on curated image dataset (e.g., LVD-142M, ImageNet-1k, curated data curation pipeline) DINOv2 self-supervised features",
+        "retrieve: self-supervised visual representation learning pretraining on curated image dataset (e.g., LVD-142M, ImageNet-1k, curated data curation pipeline) DINOv2 self-supervised features",
+        "grade: enough"
+      ],
+      "answer": "The curated dataset is **LVD-142M**. The passages say that the researchers compared a ViT-g/14 trained on LVD-142M against models trained on ImageNet-22k and on raw, uncurated data [2]. Training on LVD-142M was superior on all benchmarks except ImageNet-1k, when compared with ImageNet-22k [1].\n\nLVD-142M is built with a data pipeline in which uncurated images are deduplicated and matched to curated images through a self-supervised retrieval system [4]. The passages do not give further details about the dataset's construction or its source data."
+    },
+    {
+      "question": "How does the transformer detector assign predicted boxes to ground-truth objects during training?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How does the transformer detector assign predicted boxes to ground-truth objects during training?",
+        "grade: enough"
+      ],
+      "answer": "DETR assigns predicted boxes to ground-truth objects by finding an optimal bipartite matching between the two sets. Its loss \"produces an optimal bipartite matching between predicted and ground truth objects, and then optimize[s] object-specific (bounding box) losses\" [1]. The ground-truth set is padded with ∅ (no object) to the same size N as the prediction set, which is larger than the number of objects in the image [2]. The matching is the permutation σ̂ of N elements that minimizes the total matching cost Lmatch(yi, ŷσ(i)) [2]. This one-to-one matching forces each ground-truth object to be paired with a unique prediction [1].\n\nThe passages cut off before giving the full definition of the matching cost, so they do not specify its exact terms."
+    },
+    {
+      "question": "How does the multi-object tracker use detections whose confidence scores are low?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How does the multi-object tracker use detections whose confidence scores are low?",
+        "grade: enough"
+      ],
+      "answer": "The multi-object tracker (BYTE) does not discard low-confidence detections. Unlike previous methods that keep only high-score boxes, it keeps almost every detection box and separates them by score [2]. The motivation is that many occluded objects are detected correctly but receive low scores, so keeping all boxes reduces missed detections and preserves trajectories [2].\n\nIn the matching process, it first matches the high-score detection boxes to the tracklets [3]. The passages cut off before describing how the low-score boxes are handled in the later matching steps, so I can't give those details."
+    },
+    {
+      "question": "Which operation produces a high-quality segmentation mask for each detected object?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which operation produces a high-quality segmentation mask for each detected object?",
+        "grade: enough"
+      ],
+      "answer": "The operation is **Mask R-CNN**, which \"efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each instance\" [1]. It extends Faster R-CNN by adding a branch that predicts an object mask in parallel with the existing bounding-box recognition branch [1].\n\nThe passages don't name a single operation beyond this. Passage 2 describes merging masks with pixel-wise argmax, but that is for panoptic segmentation, not per-object mask generation [2]."
+    },
+    {
+      "question": "How does the feature pyramid combine coarse high-level features with finer ones?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How does the feature pyramid combine coarse high-level features with finer ones?",
+        "grade: enough"
+      ],
+      "answer": "The feature pyramid starts from a coarse, high-level feature map and enhances it with finer features through two pathways connected by lateral connections:\n\n- **Top-down pathway:** High-level feature maps are propagated from the coarsest level down toward finer scales. This is how the architecture builds high-level semantic feature maps at all scales [1][2].\n- **Lateral connections:** Each lateral connection merges feature maps of the same spatial size from the bottom-up pathway and the top-down pathway [2]. The bottom-up map has lower-level semantics, but its activations are more accurately localized because it was subsampled fewer times [2]. The combination thus gives the high-level map finer spatial detail.\n\nThe passages do not specify the exact merge oper"
+    },
+    {
+      "question": "Which network proposes candidate object regions in the two-stage detector that shares convolutional features?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which network proposes candidate object regions in the two-stage detector that shares convolutional features?",
+        "grade: enough"
+      ],
+      "answer": "The **Region Proposal Network (RPN)** proposes candidate object regions. It is the first stage of Faster R-CNN, the two-stage detector [1]. The RPN is a fully convolutional network that shares full-image convolutional features with the detection network [5]. Its output is then passed to the Fast R-CNN detector [2]."
+    },
+    {
+      "question": "What frame rate does the base single-stage detector reach on real-time detection?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What frame rate does the base single-stage detector reach on real-time detection?",
+        "grade: insufficient",
+        "rewrite: real-time single-stage object detector inference speed FPS benchmark",
+        "retrieve: real-time single-stage object detector inference speed FPS benchmark",
+        "grade: insufficient"
+      ],
+      "answer": "The passages don't give a frame rate for the base single-stage detector (YOLO) on real-time detection.\n\n- The YOLO passages say it is \"well above real-time in speed\" and that Fast YOLO is \"the fastest detector on record\" for PASCAL VOC, but they give no FPS figure [1]. They also say YOLO maintains real-time performance when connected to a webcam, again without a number [4].\n- The only frame-rate figures are for Swin-T (15.3 FPS) and DeiT-S (10.4 FPS) within the Cascade Mask R-CNN framework, which is not a single-stage detector [2]."
+    },
+    {
+      "question": "Which problem do residual connections address in very deep plain networks?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which problem do residual connections address in very deep plain networks?",
+        "grade: enough"
+      ],
+      "answer": "Residual connections address the **degradation problem**: in very deep plain networks, adding depth raises training error rather than lowering it. The plain 34-layer net has higher training error than the 18-layer net throughout training [4], and the paper states that this phenomenon also appears on ImageNet [1]. The authors describe it as an optimization difficulty, and they argue it is unlikely to be caused by vanishing gradients [4]."
+    },
+    {
+      "question": "How does the pure transformer model treat an image before feeding it to the encoder?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How does the pure transformer model treat an image before feeding it to the encoder?",
+        "grade: enough"
+      ],
+      "answer": "The pure transformer, Vision Transformer (ViT), applies a transformer directly to sequences of image patches rather than relying on convolutional networks [1]. The passages do not describe how the image is split into patches or embedded in detail.\n\nPassage 3 is a fragmentary note indicating that positional embeddings are added to the inputs before they are fed to the Transformer encoder, and that this is the default setup [3]. Passage 2 mentions an additional [class] token used as the image representation, but"
+    },
+    {
+      "question": "How does the neural scene representation produce pixel colors from camera rays?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How does the neural scene representation produce pixel colors from camera rays?",
+        "grade: enough"
+      ],
+      "answer": "The neural scene representation renders a pixel color in three steps:\n\n1. **Sample points along the ray.** For a camera ray, the method marches through the scene and generates a set of 3D sample points [2][4].\n\n2. **Query the network.** Each sample point, together with its 2D viewing direction, is fed into the neural network (an MLP), which outputs a color and a volume density at that point [2][4].\n\n3. **Volume rendering.** Classical volume rendering composites these colors and densities along the ray into a single pixel color in the 2D image [2][4]. Because this process is differentiable, the network can be optimized by gradient descent [2][4].\n\nIn practice, the method uses hierarchical sampling: it queries Nc samples from a coarse network and Nc + Nf samples from a fine network, then renders each ray from both sets of samples [1][5]. Training minimizes the squared error between the rendered and true pixel colors for both renderings [1]."
+    },
+    {
+      "question": "What does the Gaussian-based scene representation make possible for rendering radiance fields?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What does the Gaussian-based scene representation make possible for rendering radiance fields?",
+        "grade: insufficient",
+        "rewrite: 3D Gaussian splatting real-time differentiable rendering of radiance fields",
+        "retrieve: 3D Gaussian splatting real-time differentiable rendering of radiance fields",
+        "grade: insufficient"
+      ],
+      "answer": "The Gaussian-based representation makes **high-quality real-time novel-view synthesis possible**, at 30 fps or higher and 1080p resolution [2]. The method starts from sparse points produced during camera calibration and represents the scene with 3D Gaussians, which keep the desirable properties of continuous volumetric radiance fields for optimization [2]. In the paper's comparisons, the method renders at 135 fps and 93 fps [4]. It also reaches state-of-the-art visual quality [2] and, after about 51 minutes of training, is even slightly better than Mip-NeRF360 [1]."
+    },
+    {
+      "question": "Which technique adds or removes Gaussians during optimization of the splatting scene?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which technique adds or removes Gaussians during optimization of the splatting scene?",
+        "grade: enough"
+      ],
+      "answer": "The technique is **adaptive density control**. It is interleaved with optimization, and it adds and occasionally removes 3D Gaussians during the process [3]. After an optimization warm-up, the method densifies every 100 iterations and removes any Gaussians that are essentially transparent, meaning their α is below a threshold [1]."
+    },
+    {
+      "question": "What top-5 error rate does the residual network ensemble reach on the ILSVRC test set?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What top-5 error rate does the residual network ensemble reach on the ILSVRC test set?",
+        "grade: enough"
+      ],
+      "answer": "The ResNet ensemble reaches a **3.57% top-5 error** on the ImageNet test set [3][2]. The ensemble combines six models of different depth, two of them 152-layer, and this result won 1st place in ILSVRC 2015 [3]."
+    },
+    {
+      "question": "How deep is the deepest residual network evaluated in the paper?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How deep is the deepest residual network evaluated in the paper?",
+        "grade: enough"
+      ],
+      "answer": "The deepest residual network on ImageNet is **152 layers**. The paper describes its \"152-layer residual net\" as \"the deepest network ever presented on ImageNet\" [1][3].\n\nThe passages also say the authors \"present successfully trained models on this dataset with over 100 layers, and explore models with over 1000 layers\" [3]. The passages don't state which dataset the 1000-layer models were trained on or report their results, so I can't confirm them from these excerpts alone."
+    },
+    {
+      "question": "What do the identity shortcut connections preserve through the network?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What do the identity shortcut connections preserve through the network?",
+        "grade: enough"
+      ],
+      "answer": "The passages don't say what the identity shortcuts \"preserve\" through the network. They describe what the shortcuts do:\n\n- They perform identity mapping, and their outputs are added to the outputs of the stacked layers [2].\n- They add neither extra parameters nor computational complexity [2].\n- They are parameter-free, unlike the gated shortcuts in highway networks [4].\n- They can be used directly when the input and output have the same dimensions [5].\n\nPassage 4 also says that, unlike highway networks, where a closed gate makes the layers compute non-residual functions, the formulation always learns residual functions [4]. Taken together, this suggests the input passes through the shortcut unchanged, but the passages do not state that directly."
+    },
+    {
+      "question": "Which dataset is used to pretrain the largest vision transformer models?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which dataset is used to pretrain the largest vision transformer models?",
+        "grade: enough"
+      ],
+      "answer": "The passages most directly point to **JFT-300M**. The Table 2 caption says that \"Vision Transformer models pre-trained on the JFT-300M dataset outperform ResNet-based baselines on all datasets,\" and it also notes that ViT pre-trained on the smaller public ImageNet-21k dataset performs well too [4].\n\nThe passages don't explicitly state which dataset the largest model (ViT-H/14) was pretrained on. The ViT-H/14 label appears only in a figure fragment [4]. The CLIP passages describe the largest Vision Transformer's training compute (12 days on 256 V100"
+    },
+    {
+      "question": "What built-in assumption about images do convolutional networks have that the transformer lacks?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What built-in assumption about images do convolutional networks have that the transformer lacks?",
+        "grade: insufficient",
+        "rewrite: inductive bias locality and translation equivariance in convolutional neural networks versus vision transformers",
+        "retrieve: inductive bias locality and translation equivariance in convolutional neural networks versus vision transformers",
+        "grade: insufficient"
+      ],
+      "answer": "Convolutional networks build in assumptions about images such as **locality, two-dimensional neighborhood structure, and translation equivariance**, which are \"baked into each layer throughout the whole model\" [1]. Vision Transformers lack these inherent biases [2]. In ViT, only the MLP layers are local and translationally equivariant, while self-attention is global, and the two-dimensional neighborhood structure is used only sparingly [1]."
+    },
+    {
+      "question": "How fast does the two-stage detector run when all of its steps are included?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 2,
+      "trace": [
+        "retrieve: How fast does the two-stage detector run when all of its steps are included?",
+        "grade: insufficient",
+        "rewrite: two-stage object detector inference speed (FPS) including region proposal network and RoI head, end-to-end runtime comparison",
+        "retrieve: two-stage object detector inference speed (FPS) including region proposal network and RoI head, end-to-end runtime comparison",
+        "grade: insufficient"
+      ],
+      "answer": "The passages don't give a running speed for the full two-stage detector. Passage [1] says the Region Proposal Network enables \"nearly cost-free region proposals\" and that region proposal computation had become a bottleneck after SPPnet and Fast R-CNN [1], but the excerpt cuts off before any frame rate or timing figure. The other passages discuss architecture and training, not speed, so I can't give a number."
+    },
+    {
+      "question": "What are the reference boxes of different scales and aspect ratios used by the proposal network called?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What are the reference boxes of different scales and aspect ratios used by the proposal network called?",
+        "grade: enough"
+      ],
+      "answer": "The reference boxes are called **\"anchors.\"** The paper introduces \"anchor\" boxes as pyramids of reference boxes used in the regression functions, in contrast to pyramids of images or filters [5]. Each anchor is centered at a sliding window and is associated with a scale and aspect ratio [2]. By default, the network uses 3 scales and 3 aspect ratios, giving k = 9 anchors at each sliding position [2]."
+    },
+    {
+      "question": "How are the proposal network and the detector trained so they share features?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: How are the proposal network and the detector trained so they share features?",
+        "grade: insufficient",
+        "rewrite: shared convolutional features between region proposal network and Fast R-CNN detector alternating training end-to-end",
+        "retrieve: shared convolutional features between region proposal network and Fast R-CNN detector alternating training end-to-end",
+        "grade: enough"
+      ],
+      "answer": "The passages describe two ways to train the networks so they share convolutional layers, but the text is fragmentary.\n\n**Shared convolutional layers:** The design assumes the proposal network and the Fast R-CNN detector share a common set of convolutional layers [3]. The result is a single unified network [4].\n\n**Alternating training (the solution used in all experiments in the paper):** First, train the RPN, and use its proposals to train Fast R-CNN. Then use the Fast R-CNN-tuned network to initialize the RPN, and iterate this process [2]. The passage says that keeping the shared convolutional layers fixed, the unique layers of Fast R-CNN are fine-tuned, so both networks share the same convolutional layers and form a unified network [2].\n\n**Approximate joint training:** The passage names this option but cu"
+    },
+    {
+      "question": "Into how many cells is the input image divided by the single-stage detector?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Into how many cells is the input image divided by the single-stage detector?",
+        "grade: enough"
+      ],
+      "answer": "The passages suggest a 7 × 7 grid, but they don't state the number of cells directly. The single-stage detector described in passage 1 produces a \"7 × 7 × 30 tensor\" as its final output [1], and it refers to \"grid cells\" that do not contain objects [1]. Passage 3 says single-stage methods predict \"w.r.t. anchors [23] or a grid of possible object centers\" [3], but it gives no cell count. Passage 1 also doesn't explicitly say the input image is split into 7 × 7 cells, only that the output tensor has that spatial size."
+    },
+    {
+      "question": "What does each cell of the single-stage detector predict along with bounding boxes?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What does each cell of the single-stage detector predict along with bounding boxes?",
+        "grade: enough"
+      ],
+      "answer": "Each grid cell predicts B bounding boxes, a confidence score for those boxes, and C class probabilities [1]. The predictions are encoded as an S × S × (B ∗ 5 + C) tensor [1]."
+    },
+    {
+      "question": "What faster variant of the single-stage detector does the paper also propose?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What faster variant of the single-stage detector does the paper also propose?",
+        "grade: insufficient",
+        "rewrite: Tiny/lightweight variant of single-shot multibox detector (SSD) or YOLO: \"real-time single-stage object detector faster lightweight variant inference speed FPS\"",
+        "retrieve: Tiny/lightweight variant of single-shot multibox detector (SSD) or YOLO: \"real-time single-stage object detector faster lightweight variant inference speed FPS\"",
+        "grade: insufficient"
+      ],
+      "answer": "The passages suggest **Fast YOLO**. Passage [5] describes it as \"the fastest detector on record for PASCAL VOC detection and is still twice as accurate as any other real-time detector,\" and notes that YOLO is \"10 mAP more accurate than the fast version while still well above real-time in speed\" [5].\n\nThe passages don't explicitly call YOLO a \"single-stage\" detector, so that part of the question is inferred. The other passages come from a different paper (the Feature Pyramid Network work, 1612.03144"
+    },
+    {
+      "question": "What connects the bottom-up and top-down pathways in the pyramid network?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What connects the bottom-up and top-down pathways in the pyramid network?",
+        "grade: enough"
+      ],
+      "answer": "The bottom-up and top-down pathways are connected by **lateral connections**. Each lateral connection merges feature maps of the same spatial size from the bottom-up pathway and the top-down pathway [2]. The network's top-down architecture with lateral connections builds high-level semantic feature maps at all scales [1]."
+    },
+    {
+      "question": "Which part of Mask R-CNN separates mask prediction from class prediction?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which part of Mask R-CNN separates mask prediction from class prediction?",
+        "grade: enough"
+      ],
+      "answer": "Mask R-CNN separates mask prediction from class prediction through its design as a parallel, decoupled mask branch. Faster R-CNN has two outputs per candidate object, a class label and a bounding-box offset, and Mask R-CNN adds a third branch that outputs the object mask [1]. In the second stage, this mask branch runs in parallel with class and box prediction, and the masks do not depend on the classification [3].\n\nThe decoupling also comes from how masks are scored. Mask R-CNN uses a per-pixel sigmoid and a binary loss, so masks across classes do not compete, unlike the per-pixel softmax used in typical FCN semantic segmentation [1]. The predicted class label is used to select which output mask to use [2]."
+    },
+    {
+      "question": "What type of loss does the mask branch apply to each pixel?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What type of loss does the mask branch apply to each pixel?",
+        "grade: insufficient",
+        "rewrite: binary cross-entropy loss per-pixel mask prediction Mask R-CNN mask branch sigmoid K-class average mask loss",
+        "retrieve: binary cross-entropy loss per-pixel mask prediction Mask R-CNN mask branch sigmoid K-class average mask loss",
+        "grade: enough"
+      ],
+      "answer": "The mask branch applies a per-pixel sigmoid and a binary cross-entropy loss. Specifically, Lmask is defined as the average binary cross-entropy loss [2]. This differs from common FCN practice, which uses a per-pixel softmax with a multinomial cross-entropy loss [1]."
+    },
+    {
+      "question": "Besides masks, which other task does the instance segmentation framework extend to?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Besides masks, which other task does the instance segmentation framework extend to?",
+        "grade: enough"
+      ],
+      "answer": "The framework extends to **human pose estimation**. Mask R-CNN is easy to generalize to other tasks, such as estimating human poses within the same framework [2]. By treating each keypoint as a one-hot binary mask, it can be applied to detect instance-specific poses [3]."
+    },
+    {
+      "question": "Which algorithm matches predictions to ground-truth objects in the end-to-end transformer detector?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which algorithm matches predictions to ground-truth objects in the end-to-end transformer detector?",
+        "grade: enough"
+      ],
+      "answer": "The passages describe the bipartite matching algorithm. DETR's loss \"produces an optimal bipartite matching between predicted and ground truth objects, and then optimize[s] object-specific (bounding box) losses\" [1][2]. To find this matching, the method \"search[es] for a permutation of N elements σ ∈ S_N with the lowest cost\" [2]. The passages also note that during training, \"bipartite matching uniquely assigns predictions with ground truth boxes\" [5], and predictions with no match should yield a \"no object\" (∅) class prediction [5]."
+    },
+    {
+      "question": "What learned embeddings does the transformer decoder turn into box predictions?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What learned embeddings does the transformer decoder turn into box predictions?",
+        "grade: enough"
+      ],
+      "answer": "The transformer decoder takes a small fixed number of learned positional embeddings, which the paper calls **object queries** [1]. The decoder attends to the encoder output and produces an output embedding for each query [1]. A shared feed forward network then turns each output embedding into a detection (class and bounding box) or a \"no object\" class [1][2]."
+    },
+    {
+      "question": "Does the transformer detector need a post-processing step that removes duplicate boxes?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Does the transformer detector need a post-processing step that removes duplicate boxes?",
+        "grade: enough"
+      ],
+      "answer": "The passages suggest the answer is no, though they don't name a \"transformer detector\" explicitly.\n\nPassage [2] says that methods using \"direct set losses ... do not require any post-processing steps\" [2]. It also says that the closest approaches to its own work"
+    },
+    {
+      "question": "What do the short fragments of consecutive detections called in the tracker mean?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What do the short fragments of consecutive detections called in the tracker mean?",
+        "grade: insufficient",
+        "rewrite: tracklets in multi-object tracking: short tracklet fragments formed from consecutive frame detections, data association, tracklet definition",
+        "retrieve: tracklets in multi-object tracking: short tracklet fragments formed from consecutive frame detections, data association, tracklet definition",
+        "grade: insufficient"
+      ],
+      "answer": "The passages don't define this term explicitly, but the tracker's short fragments of consecutive detections are most likely **tracklets**. Passage 2 says data association \"first computes the similarity between tracklets and detection boxes\" [2]. Passage 5 describes a tracklet T with a \"tracklet box\" at each frame, which suggests a tracklet is a sequence of per-frame boxes for one object [5]. Passage 2 also notes that tracklets can go unmatched when occlusion, motion blur, or size changes occur [2]."
+    },
+    {
+      "question": "Which motion model does the tracker use to predict where a track will be in the next frame?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: Which motion model does the tracker use to predict where a track will be in the next frame?",
+        "grade: insufficient",
+        "rewrite: Kalman filter constant velocity motion model state prediction multi-object tracking",
+        "retrieve: Kalman filter constant velocity motion model state prediction multi-object tracking",
+        "grade: enough"
+      ],
+      "answer": "The tracker uses a **Kalman filter** to predict where each tracklet will be in the next frame. It first adopts the Kalman filter to predict the new locations of each track in the current frame [1], and it uses the Kalman filter to predict tracklet locations in the following frame [4]. Other methods also use the Kalman filter for this prediction [3]."
+    },
+    {
+      "question": "Which pedestrian tracking benchmark is used to evaluate the association method?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which pedestrian tracking benchmark is used to evaluate the association method?",
+        "grade: enough"
+      ],
+      "answer": "The association method (BYTE) is evaluated on the **MOT17** and **MOT20** datasets under the \"private detection\" protocol [4]. MOT17 is a pedestrian multi-object tracking benchmark that provides detection results from detectors such as DPM, Faster R-CNN, and SDP [1]."
+    },
+    {
+      "question": "What kind of supervision does the image-text model learn from?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What kind of supervision does the image-text model learn from?",
+        "grade: enough"
+      ],
+      "answer": "The model learns from **natural language supervision**: it is trained on image-text pairs and learns visual models from scratch this way [1][2]. Specifically, the pre-training task is predicting which caption goes with which image, using 400 million (image, text) pairs collected from the internet [4]. Training uses a contrastive objective: it maximizes the cosine similarity of the N real image-text pairs in a batch and minimizes it for the N² − N incorrect pairings, optimizing a symmetric cross-entropy loss over these similarity scores [3]."
+    },
+    {
+      "question": "How many image-text pairs were used to train the image-text model?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How many image-text pairs were used to train the image-text model?",
+        "grade: enough"
+      ],
+      "answer": "The CLIP model was trained on a dataset of 400 million (image, text) pairs. The authors collected these from publicly available sources on the Internet [2]."
+    },
+    {
+      "question": "What training objective does the image-text model optimize?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What training objective does the image-text model optimize?",
+        "grade: enough"
+      ],
+      "answer": "CLIP optimizes a **contrastive objective**. Given a batch of N (image, text) pairs, it is trained to predict which of the N × N possible image-text pairings actually occurred [1]. The authors chose this over a predictive objective, reporting a further 4x efficiency improvement in the rate of zero-shot transfer to ImageNet [1]."
+    },
+    {
+      "question": "What operation merges neighboring patches between stages of the hierarchical transformer?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What operation merges neighboring patches between stages of the hierarchical transformer?",
+        "grade: enough"
+      ],
+      "answer": "The operation is **patch merging**. Swin Transformer builds its hierarchy by starting from small patches and gradually merging neighboring patches in deeper layers [1][2]. Each patch merging layer concatenates the features of each group of 2 × 2 neighboring patches and applies a linear layer to the resulting 4C-dimensional features. This reduces the number of tokens by a factor of 4, which is 2× downsampling of resolution [3]."
+    },
+    {
+      "question": "What trick does the shifted-window method use to compute attention efficiently?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What trick does the shifted-window method use to compute attention efficiently?",
+        "grade: enough"
+      ],
+      "answer": "The shifted-window method computes self-attention within local, non-overlapping windows rather than globally. Global self-attention is quadratic in image size, which is why the authors describe the window-based approach as scalable [1][2][5]. To keep cross-window connections while retaining that efficiency, it alternates between two partitioning configurations in consecutive Transformer blocks, so each window in one layer spans the boundaries of the previous layer's windows [1][2][5].\n\nThe passages also mention an efficient batch computation approach for shifted part"
+    },
+    {
+      "question": "On which ImageNet dataset split is the hierarchical transformer's main classification accuracy reported?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: On which ImageNet dataset split is the hierarchical transformer's main classification accuracy reported?",
+        "grade: insufficient",
+        "rewrite: hierarchical vision transformer ImageNet-1K validation set top-1 accuracy results",
+        "retrieve: hierarchical vision transformer ImageNet-1K validation set top-1 accuracy results",
+        "grade: enough"
+      ],
+      "answer": "The hierarchical transformer is Swin Transformer. Its main classification accuracy is reported on **ImageNet-1K**, using top-1 accuracy on a single crop [2]. The dataset contains 1.28M training images and 50K validation images across 1,000 classes [2][3]. The passages don't state outright that the reported accuracy comes from the 50K validation split, but that split is the only evaluation set they mention, so it is the most likely answer."
+    },
+    {
+      "question": "What sampling strategy does the neural radiance field use to concentrate samples along rays?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What sampling strategy does the neural radiance field use to concentrate samples along rays?",
+        "grade: enough"
+      ],
+      "answer": "NeRF uses a **hierarchical sampling strategy**, also called hierarchical volume sampling. It allocates the MLP's sample capacity toward regions of space that contain visible scene content [4]. The approach is meant to make rendering more sample-efficient for both training and testing [3]. It is inspired by early volume rendering work and allocates samples in proportion to their expected effect on the final rendering [5].\n\nThe passages cut off before fully describing how the two levels of sampling are constructed, so the exact mechanism is not given here."
+    },
+    {
+      "question": "What input format does the neural radiance field network take?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What input format does the neural radiance field network take?",
+        "grade: enough"
+      ],
+      "answer": "The neural radiance field network takes a 5D input: a 3D location x = (x, y, z) and a 2D viewing direction (θ, φ) [4]. It outputs an emitted color c = (r, g, b) and a volume density σ [4]."
+    },
+    {
+      "question": "What property of the radiance does the neural scene representation depend on besides position?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What property of the radiance does the neural scene representation depend on besides position?",
+        "grade: enough"
+      ],
+      "answer": "The neural scene representation depends on the **viewing direction**, in addition to 3D position. It takes as input a 3D location x = (x, y, z) and a 2D viewing direction (θ, φ) [2]. The output is a view-dependent RGB color and a volume density [4]."
+    },
+    {
+      "question": "What component of the segmentation model is lightweight enough to run in a browser?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What component of the segmentation model is lightweight enough to run in a browser?",
+        "grade: enough"
+      ],
+      "answer": "The **prompt encoder and mask decoder** are the components that run in a web browser, on CPU, in about 50ms [3]. They work from a precomputed image embedding [3], and the browser tool uses those precomputed embeddings [2]. The passages describe the mask decoder as \"lightweight\" [4]. They do not say the image encoder runs in the browser."
+    },
+    {
+      "question": "What capability lets the segmentation model handle tasks it was not trained on?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What capability lets the segmentation model handle tasks it was not trained on?",
+        "grade: enough"
+      ],
+      "answer": "The segmentation model (SAM) handles tasks it wasn't trained on through **zero-shot transfer, implemented via prompt engineering**. The model is designed to power \"zero-shot transfer to a range of tasks via prompt engineering\" [1]. More generally, foundation models \"can generalize to tasks and data distributions beyond those seen during training,\" and this capability is often implemented with prompt engineering, in which hand-crafted input is used to prompt the model [3].\n\nSAM also handles a variety of visual data, including simulations, paintings, underwater images, and microscopy images [2]."
+    },
+    {
+      "question": "How are the self-supervised visual features evaluated without fine-tuning the backbone?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: How are the self-supervised visual features evaluated without fine-tuning the backbone?",
+        "grade: enough"
+      ],
+      "answer": "The passages describe one method: **few-shot evaluation on frozen representations**. Few-shot accuracy is obtained by solving a regularized least-squares regression problem that maps the frozen representation of a subset of training images to {−1, 1}K target vectors, which allows the exact solution to be recovered in closed form [2][3]. Linear few-shot accuracies are used for fast on-the-fly evaluation where fine-tuning would be too costly [2].\n\nThese passages come from the ViT paper, not the self-supervised work, so they do not explicitly say this protocol is used for self-supervised features. The self-supervised passage [1] does not describe an evaluation method."
+    },
+    {
+      "question": "Which technique is used to transfer knowledge from large self-supervised models to smaller ones?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 2,
+      "trace": [
+        "retrieve: Which technique is used to transfer knowledge from large self-supervised models to smaller ones?",
+        "grade: insufficient",
+        "rewrite: knowledge distillation from self-supervised teacher to student network",
+        "retrieve: knowledge distillation from self-supervised teacher to student network",
+        "grade: enough"
+      ],
+      "answer": "The technique is **knowledge distillation**. For smaller models, the authors distill them from their largest model, ViT-g, instead of training them from scratch [1]. Knowledge distillation aims to reproduce the output of a large model with a smaller model by minimizing a distance between the two models' outputs for a set of inputs [1]. In the evaluation, a ViT-L/14 distilled from a ViT-g/14 outperformed one trained from scratch on all 12 benchmarks [4]."
+    },
+    {
+      "question": "What kind of retrieval is used to test the quality of the learned features?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": true,
+      "attempts": 2,
+      "trace": [
+        "retrieve: What kind of retrieval is used to test the quality of the learned features?",
+        "grade: insufficient",
+        "rewrite: evaluation of learned representations via nearest-neighbor retrieval, linear probing, and retrieval precision@k on embedding space",
+        "retrieve: evaluation of learned representations via nearest-neighbor retrieval, linear probing, and retrieval precision@k on embedding space",
+        "grade: enough"
+      ],
+      "answer": "The learned features are tested with **nearest-neighbor image retrieval**, evaluated on Oxford-M. This is also described as **instance retrieval** [4].\n\nPassage 1 also uses nearest-neighbor retrieval, but there it serves the data deduplication pipeline, not the evaluation of the learned features [1]."
+    },
+    {
+      "question": "Which representation lets the Gaussian splats model view-dependent color?",
+      "baseline_chunk_r5": false,
+      "agent_chunk_r5": false,
+      "attempts": 1,
+      "trace": [
+        "retrieve: Which representation lets the Gaussian splats model view-dependent color?",
+        "grade: enough"
+      ],
+      "answer": "The Gaussian splats model view-dependent color through **spherical harmonics (SH) coefficients**. The method optimizes SH coefficients that represent the color of each Gaussian, which lets it capture the scene's view-dependent appearance [2]."
+    },
+    {
+      "question": "At what resolution does the Gaussian splatting method render in real time?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: At what resolution does the Gaussian splatting method render in real time?",
+        "grade: enough"
+      ],
+      "answer": "The Gaussian splatting method achieves high-quality real-time (≥ 30 fps) novel-view synthesis at 1080p resolution [1]."
+    },
+    {
+      "question": "What rasterization strategy does the Gaussian splatting renderer use to process the screen?",
+      "baseline_chunk_r5": true,
+      "agent_chunk_r5": true,
+      "attempts": 1,
+      "trace": [
+        "retrieve: What rasterization strategy does the Gaussian splatting renderer use to process the screen?",
+        "grade: enough"
+      ],
+      "answer": "The renderer uses a **tile-based rasterization** approach. It starts by splitting the screen into 16×16 tiles, and the passage then proceeds to describe the rest of the process, but that text is cut off [3]. The method is described as a fast tile-based renderer used during optimization [1].\n\nThe rasterization pipeline is also fully differentiable, and it can rasterize anisotropic splats similar to previous 2D splatting methods [3]. During the backward pass, it avoids storing an explicit list of progressively shrinking opacities. Instead, it stores only the total accumulated opacity at the end of the forward pass and recovers the intermediate opacities by traversing back-to-front [3].\n\nThe passages do not fully describe how the per-tile processing or sorting works."
+    }
+  ]
+}
